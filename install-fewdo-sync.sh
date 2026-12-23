@@ -5,8 +5,8 @@
 set -eu
 
 main() {
-  VERSION="1.0.0"
-  SHA256="34307f5dbdce609ca3949f4a60b7ffa41067db505e8b44a05823a6424044f137"
+  VERSION="1.0.1"
+  SHA256="89b72dc9d8a826da9b1f17ab636dc380e6b5f2cf78c688d2769e4e395efa78b8"
   NAME="yui-fewdo-sync-v$VERSION-darwin-arm64.tar.gz"
   URL="${YUI_FEWDO_SYNC_URL:-https://github.com/caijinyc/yui-release/releases/download/fewdo-sync-v$VERSION/$NAME}"
   LIB="$HOME/.local/lib/yui-fewdo-sync"
