@@ -21,7 +21,7 @@ main() {
   trap 'rm -f "$TMP/pkg.tar.gz" "$TMP/yui" "$TMP/fewdo" "$TMP/yui-fewdo-sync"; rmdir "$TMP" 2>/dev/null || true' EXIT
 
   echo "Downloading yui-fewdo-sync $VERSION..."
-  curl -fsSL --retry 3 "$URL" -o "$TMP/pkg.tar.gz"
+  curl -fsSL --retry 5 --retry-delay 2 --retry-all-errors "$URL" -o "$TMP/pkg.tar.gz"
   if [ "$(shasum -a 256 "$TMP/pkg.tar.gz" | cut -d' ' -f1)" != "$SHA256" ]; then
     echo "The download does not match its checksum. Nothing was installed. Please try again." >&2
     exit 1
