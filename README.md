@@ -45,6 +45,15 @@ curl -fsSL https://raw.githubusercontent.com/caijinyc/yui-release/main/install-f
 
 提示找不到命令时，在前面加上 `~/.local/bin/`。更新时重新运行安装命令即可。
 
+## 使用 GitHub 双向同步
+
+除了 iCloud 云盘同步，Yui 也支持通过你自己的 GitHub 私有仓库在多台 Mac 间双向同步笔记、附件、PDF 阅读记录与 AI 对话，并自动在仓库里生成可读的 Markdown（`journals/`、`pages/`）。不需要本机安装 `git`。
+
+1. 新建一个 GitHub **私有仓库**，并创建一个对该仓库拥有 `Contents: Read and write` 权限的 [Fine-grained PAT](https://github.com/settings/personal-access-tokens/new)。
+2. 打开 Yui，进入 **设置（`⌘,`）→ 数据与备份 → GitHub 同步**，填入仓库名与 Token，点 **连接并同步**。
+
+完整配置步骤、目录说明、换机恢复与常见问题，见 **[GitHub 同步使用教程](docs/github-sync.md)**。
+
 ## 以前用过 Knot？
 
 Yui 就是改名后的 Knot。在 Knot 里照常更新就会变成 Yui，笔记和设置都会保留。
@@ -54,3 +63,5 @@ Yui 就是改名后的 Knot。在 Knot 里照常更新就会变成 Yui，笔记�
 Yui is a local-first outliner for macOS. [Download the latest version](https://github.com/caijinyc/yui-release/releases/latest) (macOS 14 or later, Apple silicon), open the `.dmg` and drag Yui into Applications. Updates install from inside the app. If you used Knot, Yui is the same app under a new name: update as usual and your notes stay where they are.
 
 **Sync todos with Fewdo.** With Yui 1.0.0 and [Fewdo](https://github.com/caijinyc/fewdo-release/releases/latest) 0.2.115 or later, run `curl -fsSL https://raw.githubusercontent.com/caijinyc/yui-release/main/install-fewdo-sync.sh | sh`, then `~/.local/bin/yui-fewdo-sync`. A page opens that lists every change the first sync would make. Nothing changes until you press the start button.
+
+**Sync across Macs with GitHub.** Yui supports lossless two-way sync via your own private GitHub repository (notes, attachments up to 50 MB, PDF highlights & reading logs, AI chats) plus an automatic readable Markdown mirror (`journals/`, `pages/`). Open **Settings (`⌘,`) → Data & Backups → GitHub Sync** and connect a private repo with a Fine-grained PAT (`Contents: Read and write`). See the full step-by-step guide in **[docs/github-sync.md](docs/github-sync.md#sync-with-github)**.
